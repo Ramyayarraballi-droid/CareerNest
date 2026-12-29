@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Seeker Dashboard</title>
+</head>
+<body>
+
+    <h1>Welcome to CareerNest!</h1>
+
+    <h2>Job Seeker Dashboard</h2>
+
+    <p>Hello, {{ request.user.username }}</p>
+
+    <h3>Find Your Dream Job!</h3>
+
+    <p>Explore job opportunities and apply for jobs.</p>
+    <a href="{% url 'my_applications' %}">
+    My Applications
+    </a>
+
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+</html>

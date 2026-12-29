@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile - CareerNest</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1976d2;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .profile-info {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-info strong {
+            color: #333;
+        }
+
+        .profile-info p {
+            color: #555;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .buttons a {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            background: #1976d2;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .buttons a:hover {
+            background: #125ca1;
+        }
+
+        .resume-link {
+            color: #1976d2;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .container {
+                padding: 22px 16px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            h2 {
+                font-size: 21px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .buttons a {
+                width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>CareerNest</h1>
+
+    <h2>My Profile</h2>
+
+    <div class="profile-info">
+        <p><strong>Username:</strong> {{ user.username }}</p>
+    </div>
+
+    <div class="profile-info">
+        <p><strong>First Name:</strong> {{ user.first_name }}</p>
+    </div>
+
+    <div class="profile-info">
+        <p><strong>Last Name:</strong> {{ user.last_name }}</p>
+    </div>
+
+    <div class="profile-info">
+        <p><strong>Email:</strong> {{ user.email }}</p>
+    </div>
+
+    <div class="profile-info">
+        <p><strong>Role:</strong> {{ user.get_role_display }}</p>
+    </div>
+
+    <div class="profile-info">
+        <p><strong>Phone Number:</strong> {{ user.phone_number|default:"Not added" }}</p>
+    </div>
+
+    <div class="profile-info">
+        <p><strong>Location:</strong> {{ user.location|default:"Not added" }}</p>
+    </div>
+
+    <div class="profile-info">
+        <p><strong>Bio:</strong> {{ user.bio|default:"No bio added yet." }}</p>
+    </div>
+
+    <div class="profile-info">
+
+        <strong>Resume:</strong>
+
+        {% if user.resume %}
+
+            <p>
+                <a href="{{ user.resume.url }}"
+                   target="_blank"
+                   class="resume-link">
+                    View Uploaded Resume
+                </a>
+            </p>
+
+        {% else %}
+
+            <p>No resume uploaded yet.</p>
+
+        {% endif %}
+
+    </div>
+
+    <div class="buttons">
+
+        <a href="{% url 'edit_profile' %}">
+            Edit Profile
+        </a>
+
+        <a href="{% url 'dashboard' %}">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

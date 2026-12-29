@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Applicants - CareerNest</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            width: 100%;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1976d2;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .applicant-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .applicant-card h3 {
+            color: #1976d2;
+            margin-top: 0;
+        }
+
+        .applicant-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 11px 22px;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .accept-btn {
+            background: #16a34a;
+        }
+
+        .accept-btn:hover {
+            background: #15803d;
+        }
+
+        .reject-btn {
+            background: #dc2626;
+        }
+
+        .reject-btn:hover {
+            background: #b91c1c;
+        }
+
+        .back-link {
+            display: inline-block;
+            background: #1976d2;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        .back-link:hover {
+            background: #125ca1;
+        }
+
+        .empty-message {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 8px;
+            color: #666;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            h2 {
+                font-size: 21px;
+            }
+
+            .applicant-card {
+                padding: 18px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .actions button {
+                width: 100%;
+            }
+
+            .back-link {
+                display: block;
+                text-align: center;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>CareerNest</h1>
+
+    <h2>Applicants for Your Jobs</h2>
+
+    {% for application in applications %}
+
+        <div class="applicant-card">
+
+            <h3>{{ application.job.title }}</h3>
+
+            <p>
+                <strong>Applicant:</strong>
+                {{ application.applicant.username }}
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                {{ application.applicant.email }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                <span class="status">{{ application.status }}</span>
+            </p>
+
+            <form method="POST"
+                  action="{% url 'update_application_status' application.id %}">
+
+                {% csrf_token %}
+
+                <div class="actions">
+
+                    <button type="submit"
+                            name="status"
+                            value="Accepted"
+                            class="accept-btn">
+                        Accept
+                    </button>
+
+                    <button type="submit"
+                            name="status"
+                            value="Rejected"
+                            class="reject-btn">
+                        Reject
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty-message">
+            <p>No applicants have applied yet.</p>
+        </div>
+
+    {% endfor %}
+
+    <a href="{% url 'dashboard' %}" class="back-link">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

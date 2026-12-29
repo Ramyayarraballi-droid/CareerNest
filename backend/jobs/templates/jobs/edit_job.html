@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Job - CareerNest</title>
+</head>
+<body>
+
+    <h1>Edit Job Details</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Update Job</button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'my_jobs' %}">Back to My Jobs</a>
+
+</body>
+</html>

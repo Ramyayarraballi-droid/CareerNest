@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.pyc
+
+# Database files
+db.sqlite3
+db_backup.sqlite3
+*.sqlite3
+old_data.json
+old_data_utf8.json
+
+# Environment secrets
+.env
+**/.env
+
+# Uploaded files
+media/
+
+# IDE files
+.idea/
+.vscode/
